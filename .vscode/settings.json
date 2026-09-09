@@ -1,0 +1,16 @@
+{
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.tabSize": 2,
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+  // 対応表はタブ区切り。**タブを空白に直されると読めなくなる。**
+  "[tsv]": {
+    "editor.insertSpaces": false,
+    "editor.renderWhitespace": "all"
+  },
+  "files.associations": {
+    "links.tsv": "tsv"
+  }
+}

@@ -1,0 +1,9 @@
+# OS / エディタ
+.DS_Store
+Thumbs.db
+
+# Claude Code のローカル設定
+.claude/settings.local.json
+
+# Playwright
+.playwright-mcp/

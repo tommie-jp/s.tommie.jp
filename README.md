@@ -1,0 +1,87 @@
+# s.tommie.jp
+
+短縮リンクの置き場。`https://s.tommie.jp/fence/circuit/rc` のような短い名前で、
+長い URL へ飛ばす。
+
+## サーバは持たない
+
+**対応表は [links.tsv](links.tsv) そのもの**で、転送ページは GitHub Pages が
+配る静的ファイル。データベースも API も無いので、止まる所も課金も監視も無い。
+
+```text
+  相手が押す
+  https://s.tommie.jp/fence/circuit/rc
+        │
+        ▼
+  fence/circuit/rc/index.html を返すだけ
+  （中に長い URL が丸ごと書いてある）
+        │
+        ▼
+  行き先へ飛ぶ
+```
+
+**`#` から後ろはサーバに届かない**ので、「運ぶ」ことはできない。だから運ばずに、
+**転送ページの中に最初から書いておく**。ファイルの中身なら `#` でも何でも
+書ける — これが「DNS では無理、ファイルなら可能」の分かれ目。
+
+判断の経緯は 52 の
+`docs/39-短縮リンクを静的な転送ページで作る.md`（非公開のメモ置き場）。
+
+## 足しかた
+
+```bash
+./doShort.sh fence/circuit/led "https://…#circuit/dGl0…" "図01 LED"
+git add -A && git commit -m "add: fence/circuit/led" && git push
+```
+
+push から 1 分ほどで `https://s.tommie.jp/fence/circuit/led` が使えるようになる。
+
+| 打ちかた | すること |
+| --- | --- |
+| `./doShort.sh <道> <行き先> [題]` | 1 本足す（同じ道なら書き換え）。全部を作り直す |
+| `./doShort.sh --build` | `links.tsv` から作り直すだけ |
+| `./doShort.sh --list` | いまある短縮を並べる |
+| `./doShort.sh -h` | 説明 |
+
+**消すときは** `links.tsv` の行と、その道のディレクトリを手で消す
+（作り直しは足す側しか見ないので、消し忘れると転送ページだけ残る）。
+
+## 名前の付け方
+
+**プロジェクトごとにディレクトリを分ける。** ここは tommie-jp の
+どのプロジェクトの短縮にも使う。
+
+```text
+fence/play              tommie-fence の playground そのもの
+fence/circuit/rc        回路図
+fence/bread/led         ブレッドボード図
+fence/perf/led          基板図
+```
+
+tommie-fence は circuit / breadboard / perfboard の 3 分割が最上位なので、
+**種類でもう 1 段掘る**。同じ回路を 3 通りに描いたものが同じ名前で並ぶ。
+綴りは短いほう（`bread` / `perf`）— フェンス名を短くする決めに揃える。
+
+名前は**手で付ける**。`aB3dK` のような自動生成ではなく `rc` や `led`。
+貼ったときに意味が伝わるほうがよい。
+
+## 気をつける所
+
+| 点 | 実際どうなるか |
+| --- | --- |
+| リンク 1 本に push が要る | 数が少ないうちは苦にならない |
+| 反映まで 1 分ほど | Pages のデプロイ待ち |
+| `/rc` は `/rc/` に 1 回転送される | Pages の仕様。最終的なアドレス欄は行き先の URL なので見た目に影響しない |
+| 短縮リンクは**そのときの図**を指す | 行き先に図の中身が載っているため。元の例を直しても追随しない |
+| 転送ページのソースに長い URL が見える | 隠すものではないので実害なし |
+
+## 置き場の設定（1 回だけ）
+
+| すること | どこで |
+| --- | --- |
+| CNAME `s` → `tommie-jp.github.io.` | お名前.com の DNS |
+| Settings → Pages → Source を `main` / `/ (root)` に | GitHub |
+| Settings → Pages → Custom domain に `s.tommie.jp` | GitHub |
+| Enforce HTTPS を入れる（証明書が出てから） | GitHub |
+
+[CNAME](CNAME) ファイルはこのリポジトリに入れてある。

@@ -1,0 +1,12 @@
+# 短縮リンクの対応表。**ここが正**で、転送ページはここから作り直せる
+# (`./doShort.sh --build`)。1 行 1 本、タブ区切りで「道 / 行き先 / 題」。
+#
+# 道はディレクトリになる。フェンスは種類で分ける (52 の docs/39):
+#   fence/play              playground そのもの
+#   fence/circuit/led       回路図
+#   fence/bread/led         ブレッドボード図 (綴りは短いほう。52 の docs/08)
+#   fence/perf/led          基板図
+#
+# 道	行き先	題
+fence/play	https://tommie-jp.github.io/tommie-fence/	tommie-fence playground
+fence/circuit/rc	https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIFJDIOODreODvOODkeOCuQpwYXJ0czoKICBJTjogIHBvcnQgYTEKICBSMTogIHJlc2lzdG9yIGExIGEyIDEwawogIEMxOiAgY2FwYWNpdG9yIGEyIGIyIDEwMG4KICBPVVQ6IHBvcnQgYTMKICBHMTogIGdyb3VuZCBiMgp3aXJlczoKICAtIGEyIC0tIGEzCnN0eWxlOgogIGdyaWQ6IG9uCg	図01 RC ローパス
