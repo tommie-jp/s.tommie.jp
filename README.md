@@ -39,9 +39,43 @@ push から 1 分ほどで `https://s.tommie.jp/fence/circuit/led` が使える�
 | 打ちかた | すること |
 | --- | --- |
 | `./doShort.sh <道> <行き先> [題]` | 1 本足す（同じ道なら書き換え）。全部を作り直す |
+| `./doShort.sh --merge <TSV>` | まとめて足す（`道 / 行き先 / 題` のタブ区切り） |
 | `./doShort.sh --build` | `links.tsv` から作り直すだけ |
 | `./doShort.sh --list` | いまある短縮を並べる |
 | `./doShort.sh -h` | 説明 |
+
+### tommie-fence の例をまとめて足す
+
+playground の例（100 本超）は、あちらが TSV を出す。
+
+```bash
+cd ~/52-tommie-fence/tommie-fence
+npm run build --workspace=playground
+node packages/playground/scripts/shortLinks.mjs > /tmp/fences.tsv
+cd ~/53-s.tommie.jp && ./doShort.sh --merge /tmp/fences.tsv
+git add -A && git commit -m "add: tommie-fence の例" && git push
+```
+
+**例を直したら流し込み直す。** 道は例のファイル名から作るので、
+同じ道の行き先が新しい図に書き換わる（`fence/bread/01-led` は
+「その例のいま」を指す）。手で付けた名前（`fence/circuit/rc` など）は
+generated な道と重ならないので、そのまま凍ったまま残る。
+
+## links.json — 頁が引くための表
+
+`--build` は転送ページと一緒に [links.json](links.json) を書く。
+**行き先の URL が鍵**で、値が短縮リンク。
+
+```json
+{ "https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0…": "https://s.tommie.jp/fence/bread/01-led" }
+```
+
+playground はこれを読んで、**QR に入れる URL を短いほうに差し替える**
+（52 の docs/42）。道ではなく行き先で引くのは、頁の側が道を組み立てられない
+ため。同じ行き先に道が 2 本あるときは短いほうを採る。
+
+GitHub Pages は `access-control-allow-origin: *` を返すので、別の出所から
+読める。読めなかったときは長い URL のままにするだけで、頁は動く。
 
 **消すときは** `links.tsv` の行と、その道のディレクトリを手で消す
 （作り直しは足す側しか見ないので、消し忘れると転送ページだけ残る）。

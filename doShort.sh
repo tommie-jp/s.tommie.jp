@@ -11,6 +11,7 @@
 #   ./doShort.sh fence/circuit/led "https://…#circuit/dGl0…" "図01 LED"
 #                                     1 本足して、全部を作り直す
 #   ./doShort.sh --build              links.tsv から作り直すだけ
+#   ./doShort.sh --merge <TSV>        まとめて足す (道/行き先/題 のタブ区切り)
 #   ./doShort.sh --list               いまある短縮を並べる
 #   ./doShort.sh -h                   この説明を出す
 #
@@ -104,6 +105,62 @@ HTML
   } > index.html
 }
 
+# 1 本を対応表へ。**同じ道は書き換える** (リンクの行き先を直せるように)。
+# 対応表の中の行を入れ替えるだけで、道そのものは変えない。
+# **作り直しはしない** — まとめて足すときに 1 本ごとに全部を作り直すと、
+# 本数の 2 乗で時間がかかる。呼んだ側が最後に build する。
+upsert() {
+  local where="$1" to="$2" title="$3" tmp
+  check_path "$where"
+  case "$to" in https://*|http://*) ;; *) die "行き先は http(s):// で始めてください: $to" ;; esac
+
+  if entries | cut -f1 | grep -qx "$where"; then
+    tmp="$(mktemp)"
+    awk -F'\t' -v w="$where" -v t="$to" -v n="$title" \
+      'BEGIN{OFS="\t"} /^[[:space:]]*#/ || NF==0 { print; next } $1==w { print w, t, n; next } { print }' \
+      "$LEDGER" > "$tmp"
+    mv "$tmp" "$LEDGER"
+    echo "書き換えました: $where"
+  else
+    printf '%s\t%s\t%s\n' "$where" "$to" "$title" >> "$LEDGER"
+    echo "足しました: $where"
+  fi
+}
+
+# まとめて足す。**作る側 (playground) が出した TSV を流し込む**ための口
+# (52 の docs/42)。例が 100 本を超えるので、1 本ずつ打つ形では回らない。
+merge() {
+  local file="$1" where to title count=0
+  [ -f "$file" ] || die "そんなファイルはありません: $file"
+  while IFS=$'\t' read -r where to title; do
+    case "$where" in ''|\#*) continue ;; esac
+    [ -n "$to" ] || die "行き先がありません: $where"
+    upsert "$where" "$to" "${title:-$where}" > /dev/null
+    count=$((count + 1))
+  done < "$file"
+  echo "対応表に $count 本を流し込みました"
+  build
+}
+
+# 頁が「自分の URL に短縮はあるか」を引くための表。**行き先が鍵**
+# (道は頁の側が組み立てられないので、URL そのもので引く。52 の docs/42)。
+# 同じ行き先に道が 2 本あるときは**短いほうを採る**。
+write_links_json() {
+  local where to title
+  {
+    printf '{\n'
+    entries | while IFS=$'\t' read -r where to title; do
+      printf '%s\t%s\n' "$to" "$SITE/$where"
+    done | sort -t$'\t' -k1,1 -k2,2 | awk -F'\t' '
+      function esc(s) { gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); return s }
+      $1 == seen { next }                     # 同じ行き先の 2 本目以降 (長いほう) は捨てる
+      { if (n++) printf ",\n"; printf "  \"%s\": \"%s\"", esc($1), esc($2); seen = $1 }
+      END { if (n) printf "\n" }
+    '
+    printf '}\n'
+  } > links.json
+}
+
 build() {
   # **呼ぶ側の変数を汚さない。** 読み込みの while は同じ殻で回るので、
   # local を付けないと外の `where` などを書き換えてしまう。
@@ -116,12 +173,14 @@ build() {
     count=$((count + 1))
   done < <(entries)
   write_index
-  echo "転送ページを $count 本ぶん作り直しました"
+  write_links_json
+  echo "転送ページを $count 本ぶん作り直しました (links.json も)"
 }
 
 case "${1-}" in
-  -h|--help) sed -n '3,18p' "$self" | sed 's/^#\( \|$\)//'; exit 0 ;;
+  -h|--help) sed -n '3,19p' "$self" | sed 's/^#\( \|$\)//'; exit 0 ;;
   --build) build; exit 0 ;;
+  --merge) [ "$#" -ge 2 ] || die "使い方: ./doShort.sh --merge <TSV>"; merge "$2"; exit 0 ;;
   --list)
     entries | while IFS=$'\t' read -r where to title; do
       printf '%-34s %s\n' "$SITE/$where" "${title:-$to}"
@@ -132,26 +191,6 @@ esac
 
 [ "$#" -ge 2 ] || die "使い方: ./doShort.sh <道> <行き先> [題]  (説明は -h)"
 
-where="$1"
-to="$2"
-title="${3-$1}"
-
-check_path "$where"
-case "$to" in https://*|http://*) ;; *) die "行き先は http(s):// で始めてください: $to" ;; esac
-
-# **同じ道は書き換える** (リンクの行き先を直せるように)。対応表の中の行を
-# 入れ替えるだけで、道そのものは変えない。
-if entries | cut -f1 | grep -qx "$where"; then
-  tmp="$(mktemp)"
-  awk -F'\t' -v w="$where" -v t="$to" -v n="$title" \
-    'BEGIN{OFS="\t"} /^[[:space:]]*#/ || NF==0 { print; next } $1==w { print w, t, n; next } { print }' \
-    "$LEDGER" > "$tmp"
-  mv "$tmp" "$LEDGER"
-  echo "書き換えました: $where"
-else
-  printf '%s\t%s\t%s\n' "$where" "$to" "$title" >> "$LEDGER"
-  echo "足しました: $where"
-fi
-
+upsert "$1" "$2" "${3-$1}"
 build
-echo "$SITE/$where"
+echo "$SITE/$1"
