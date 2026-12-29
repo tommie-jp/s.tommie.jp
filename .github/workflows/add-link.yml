@@ -86,7 +86,7 @@ jobs:
           for _ in $(seq 30); do
             if curl -fsSL "$link/?t=$(date +%s)" 2>/dev/null | cmp -s - "$NAME/index.html"; then
               echo "使えます: $link" >> "$GITHUB_STEP_SUMMARY"
-              echo "::notice title=使えます::$link"
+              echo "::notice title=使えます::$link (コピーは https://s.tommie.jp/new)"
               exit 0
             fi
             sleep 10

@@ -51,8 +51,8 @@ PC が手元に無いときは、GitHub の画面から足せる（スマホの�
 1. [Actions の「短縮リンクを足す」](https://github.com/tommie-jp/s.tommie.jp/actions/workflows/add-link.yml)を開き、
    「Run workflow」を押す
 2. 名前（`fence/circuit/led`）・長い URL・題を入れて、緑の「Run workflow」を押す
-3. 1〜2 分待つ。緑の印が付いたら使える。短縮リンクは実行の題名に出る
-   （iPhone でも見える。いつも `https://s.tommie.jp/` + 名前）
+3. 1〜2 分待って <https://s.tommie.jp/new> を開く。**最後に足した短縮リンクが出て、「コピー」で写せる**
+   （新しい物が届くと、開いたままでも入れ替わる。スマホではこのページをホーム画面に置くと早い）
 
 中で動くのは同じ `doShort.sh`。**登録済みの名前は、「書き換える」に印を付けないと断る**
 （配ったリンクの行き先を、うっかり変えないため）。押せるのは、このリポジトリに書き込める人だけ。

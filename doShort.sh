@@ -53,6 +53,7 @@ check_path() {
   case "$1" in
     *..*) die "道に .. は使えません: $1" ;;
     */|*//*) die "道の / の使い方が違います: $1" ;;
+    new|new/*) die "new は「最後に足した短縮リンク」のページが使っています: $1" ;;
   esac
 }
 
@@ -218,6 +219,13 @@ esac
 
 [ "$#" -ge 2 ] || die "使い方: ./doShort.sh <道> <行き先> [題]  (説明は -h)"
 
+# 最後に足した 1 本。new/index.html が読んで、コピーの釦と一緒に出す (スマホ用)。
+write_latest() {
+  jq -n --arg link "$SITE/$1" --arg title "$2" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+    '{link: $link, title: $title, at: $at}' > latest.json
+}
+
 upsert "$1" "$2" "${3-$1}"
 build
+write_latest "$1" "${3-$1}"
 echo "$SITE/$1"
