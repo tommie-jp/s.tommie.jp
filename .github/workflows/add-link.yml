@@ -1,0 +1,91 @@
+# web の画面から短縮リンクを 1 本足す。中身は doShort.sh と同じ (52 の docs/39)。
+# 押せるのは、このリポジトリに書き込める人だけ。
+name: 短縮リンクを足す
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: '名前 (例: fence/circuit/led)'
+        required: true
+        type: string
+      url:
+        description: '行き先の長い URL'
+        required: true
+        type: string
+      title:
+        description: '題 (例: 図01 LED。省くと名前)'
+        required: false
+        type: string
+      overwrite:
+        description: '登録済みの名前なら、行き先を書き換える'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+# 続けて押しても、順に 1 本ずつ足す。
+concurrency:
+  group: add-link
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # 入力は必ず環境変数で渡す (式のまま run に書くと、入力の字がコマンドになる)。
+    env:
+      NAME: ${{ inputs.name }}
+      URL: ${{ inputs.url }}
+      TITLE: ${{ inputs.title }}
+      OVERWRITE: ${{ inputs.overwrite }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: 登録済みの名前でないか
+        run: |
+          if [ "$OVERWRITE" != true ] && cut -f1 links.tsv | grep -Fxq -- "$NAME"; then
+            echo "::error::その名前は登録済みです。行き先を変えるなら「書き換える」に印を付けてください"
+            exit 1
+          fi
+
+      - name: 足して作り直す
+        run: ./doShort.sh "$NAME" "$URL" "${TITLE:-$NAME}"
+
+      - name: コミットして push する
+        id: push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "変わった所はありません"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "add: $NAME"
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # Actions からの push では Pages が組み直されないことがあるので、名指しで頼む。
+      - name: Pages に配らせる
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: 開けるまで待つ
+        run: |
+          link="https://s.tommie.jp/$NAME"
+          for _ in $(seq 30); do
+            if curl -fsSL "$link/?t=$(date +%s)" 2>/dev/null | cmp -s - "$NAME/index.html"; then
+              echo "使えます: $link" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::登録は済みましたが、5 分待ってもまだ開けません。少し後に $link を開いてください"

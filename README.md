@@ -44,6 +44,20 @@ push から 1 分ほどで `https://s.tommie.jp/fence/circuit/led` が使える�
 | `./doShort.sh --list` | いまある短縮を並べる |
 | `./doShort.sh -h` | 説明 |
 
+### web から足す
+
+PC が手元に無いときは、GitHub の画面から足せる（スマホのブラウザでもよい）。
+
+1. [Actions の「短縮リンクを足す」](https://github.com/tommie-jp/s.tommie.jp/actions/workflows/add-link.yml)を開き、
+   「Run workflow」を押す
+2. 名前（`fence/circuit/led`）・長い URL・題を入れて、緑の「Run workflow」を押す
+3. 1〜2 分待つ。実行の画面に短縮リンクが出たら使える
+
+中で動くのは同じ `doShort.sh`。**登録済みの名前は、「書き換える」に印を付けないと断る**
+（配ったリンクの行き先を、うっかり変えないため）。押せるのは、このリポジトリに書き込める人だけ。
+
+web で足したあとに手元で足すときは、先に `git pull` する。
+
 ### tommie-fence の例をまとめて足す
 
 playground の例（100 本超）は、あちらが TSV を出す。

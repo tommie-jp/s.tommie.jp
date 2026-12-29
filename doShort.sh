@@ -19,6 +19,9 @@
 # (作り直しは足す側しか見ないので、消し忘れると転送ページだけ残る)。
 set -euo pipefail
 
+# 並べ替えの順を、手元と GitHub Actions で揃える (違うと links.json が毎回入れ替わる)。
+export LC_ALL=C.UTF-8
+
 cd "$(dirname "$0")"
 self="$(basename "$0")"
 
@@ -45,7 +48,18 @@ entries() {
 # 道を確かめる。**掘る前に見る。**
 check_path() {
   [[ "$1" =~ $PATH_OK ]] || die "道に使えない字があります: $1"
-  case "$1" in *..*) die "道に .. は使えません: $1" ;; esac
+  case "$1" in
+    *..*) die "道に .. は使えません: $1" ;;
+    */|*//*) die "道の / の使い方が違います: $1" ;;
+  esac
+}
+
+# 対応表の 1 行に収まる字か。**タブと改行は列と行の区切り**なので、混ざると別の行を壊す。
+check_field() {
+  case "$2" in
+    *[[:cntrl:]]*) die "$1にタブや改行は使えません" ;;
+    *\\*) die "$1に \\ は使えません" ;;
+  esac
 }
 
 # 転送ページを 1 枚書く。**3 通りの保険**を持たせる (52 の docs/39):
@@ -113,6 +127,9 @@ upsert() {
   local where="$1" to="$2" title="$3" tmp
   check_path "$where"
   case "$to" in https://*|http://*) ;; *) die "行き先は http(s):// で始めてください: $to" ;; esac
+  case "$to" in *' '*) die "行き先に空白は使えません" ;; esac
+  check_field "行き先" "$to"
+  check_field "題" "$title"
 
   if entries | cut -f1 | grep -qx "$where"; then
     tmp="$(mktemp)"
