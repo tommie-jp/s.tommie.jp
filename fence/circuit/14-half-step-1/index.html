@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIOS6pOeCueOBrumWk-OBq-evgOeCueOCkue9ruOBjwpwYXJ0czoKICBJTjogIHBvcnQgYTEKICBSMTogIHJlc2lzdG9yIGExIGEyYTUgMTBrCiAgQzE6ICBjYXBhY2l0b3IgYTJhNSBjMmE1IDEwMG4KICBHMTogIGdyb3VuZCBjMmE1CiAgT1VUOiBwb3J0IGE0CndpcmVzOgogIC0gYTJhNSAtLSBhNApub3RlczoKICAtIHNvdXJjZSBhNSBibHVlCnN0eWxlOgogIGdyaWQ6IG9uCg">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIOS6pOeCueOBrumWk-OBq-evgOeCueOCkue9ruOBjwpwYXJ0czoKICBJTjogIHBvcnQgYTEKICBSMTogIHJlc2lzdG9yIGExIGEyYTUgMTBrCiAgQzE6ICBjYXBhY2l0b3IgYTJhNSBjMmE1IDEwMG4KICBHMTogIGdyb3VuZCBjMmE1CiAgT1VUOiBwb3J0IGE0CndpcmVzOgogIC0gYTJhNSAtLSBhNApub3RlczoKICAtIHNvdXJjZSBhNSBibHVlCnN0eWxlOgogIGdyaWQ6IG9uCg">図01 交点の間に節点を置く</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

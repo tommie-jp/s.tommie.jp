@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAzIOOCrOODqeOCueeuoeODu-eOieODu-WGhuadvwpib2FyZDogaGFsZgpwYXJ0czoKICBSRTE6IHJlZWQgYTMgYTYKICBGMTogZnVzZSBhOSBhMTIgM0EKICBMQTE6IGxhbXAgYTE1IGExOCA2VgogIFZaMTogdmFyaXN0b3IgYTIxIGEyNCAxMEQ0NzFLCiAgUTE6IHRoeXJpc3RvciBmNChBKSBmNShHKSBmNihLKSAyUDRNCiAgUTI6IHRyaWFjL3RvMjIwIGYxMigxKSBmMTMoRykgZjE0KDIpIEJUMTM2Cm5vdGVzOgogIC0gc291cmNlIGJsdWUK">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAzIOOCrOODqeOCueeuoeODu-eOieODu-WGhuadvwpib2FyZDogaGFsZgpwYXJ0czoKICBSRTE6IHJlZWQgYTMgYTYKICBGMTogZnVzZSBhOSBhMTIgM0EKICBMQTE6IGxhbXAgYTE1IGExOCA2VgogIFZaMTogdmFyaXN0b3IgYTIxIGEyNCAxMEQ0NzFLCiAgUTE6IHRoeXJpc3RvciBmNChBKSBmNShHKSBmNihLKSAyUDRNCiAgUTI6IHRyaWFjL3RvMjIwIGYxMigxKSBmMTMoRykgZjE0KDIpIEJUMTM2Cm5vdGVzOgogIC0gc291cmNlIGJsdWUK">図03 ガラス管・玉・円板</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

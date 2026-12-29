@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEweDgKdGl0bGU6IOWbszAyIOaWnOOCgeOBrumFjee3mgpwb2ludHM6CiAgVkNDOiBhMQogIEdORDogaDEKcGFydHM6CiAgUjE6IHJlc2lzdG9yIGIzIGI2IDEwawp3aXJlczoKICAtIFZDQyAtLSBiMyByZWQKICAtIGI2IC0tIGgxMCBibGFjawogIC0gaDEwIC0tIEdORCBibGFjawpub3RlczoKICAtIHNvdXJjZSBibHVlCg">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEweDgKdGl0bGU6IOWbszAyIOaWnOOCgeOBrumFjee3mgpwb2ludHM6CiAgVkNDOiBhMQogIEdORDogaDEKcGFydHM6CiAgUjE6IHJlc2lzdG9yIGIzIGI2IDEwawp3aXJlczoKICAtIFZDQyAtLSBiMyByZWQKICAtIGI2IC0tIGgxMCBibGFjawogIC0gaDEwIC0tIEdORCBibGFjawpub3RlczoKICAtIHNvdXJjZSBibHVlCg">図02 斜めの配線</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAxIGNsYXNzaWMKYm9hcmQ6IGhhbGYKc3R5bGU6IGNsYXNzaWMKcGFydHM6CiAgUjE6IHJlc2lzdG9yIGE1IGExMCAzMzAKICBEMTogbGVkIGIxMihBKSBiMTMoSykgcmVkCndpcmVzOgogIC0gK3Q1IC0tIGE1IHJlZAogIC0gYTEwIC0tIGIxMgogIC0gYzEzIC0tIC10MTMgYmxhY2sKbm90ZXM6CiAgLSBzb3VyY2UgYmx1ZQo">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAxIGNsYXNzaWMKYm9hcmQ6IGhhbGYKc3R5bGU6IGNsYXNzaWMKcGFydHM6CiAgUjE6IHJlc2lzdG9yIGE1IGExMCAzMzAKICBEMTogbGVkIGIxMihBKSBiMTMoSykgcmVkCndpcmVzOgogIC0gK3Q1IC0tIGE1IHJlZAogIC0gYTEwIC0tIGIxMgogIC0gYzEzIC0tIC10MTMgYmxhY2sKbm90ZXM6CiAgLSBzb3VyY2UgYmx1ZQo">図01 classic</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

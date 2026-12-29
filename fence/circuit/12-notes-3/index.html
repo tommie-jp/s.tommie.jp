@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAzIOaXpeacrOiqngpwYXJ0czoKICBWMTogYmF0dGVyeSBhMSBiMSA5CiAgUjE6IHJlc2lzdG9yIGExIGEzIDQ3MAogIEQxOiBsZWQgYTMgYjMKICBHMTogZ3JvdW5kIGIxCndpcmVzOgogIC0gYjEgLS0gYjMKbm90ZXM6CiAgLSBzb3VyY2UgYTUgYmx1ZQogIC0gY2lyY2xlIEQxIG9yYW5nZQogIC0gdGV4dCBjMTogTEVEIOOBrumghuaWueWQkembu-Wcp-OBryAyIFYg44GQ44KJ44GECiAgLSB0ZXh0IGQxOiDpm7vmtYHjga8gKDkgLSAyKSAvIDQ3MCDjgacgMTUgbUEKc3R5bGU6CiAgZ3JpZDogb24K">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAzIOaXpeacrOiqngpwYXJ0czoKICBWMTogYmF0dGVyeSBhMSBiMSA5CiAgUjE6IHJlc2lzdG9yIGExIGEzIDQ3MAogIEQxOiBsZWQgYTMgYjMKICBHMTogZ3JvdW5kIGIxCndpcmVzOgogIC0gYjEgLS0gYjMKbm90ZXM6CiAgLSBzb3VyY2UgYTUgYmx1ZQogIC0gY2lyY2xlIEQxIG9yYW5nZQogIC0gdGV4dCBjMTogTEVEIOOBrumghuaWueWQkembu-Wcp-OBryAyIFYg44GQ44KJ44GECiAgLSB0ZXh0IGQxOiDpm7vmtYHjga8gKDkgLSAyKSAvIDQ3MCDjgacgMTUgbUEKc3R5bGU6CiAgZ3JpZDogb24K">図03 日本語</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

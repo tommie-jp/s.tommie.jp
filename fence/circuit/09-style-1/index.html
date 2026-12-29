@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIOiJsuOBruS4iuabuOOBjQpwYXJ0czoKICBJTjogIHBvcnQgYTEKICBSMTogIHJlc2lzdG9yIGExIGEyIDEwawogIEMxOiAgY2FwYWNpdG9yIGEyIGIyIDEwMG4KICBPVVQ6IHBvcnQgYTMKICBHMTogIGdyb3VuZCBiMgp3aXJlczoKICAtIGEyIC0tIGEzCm5vdGVzOgogIC0gc291cmNlIGE0IGJsdWUKc3R5bGU6CiAgaW5rLWNvbG9yOiAnIzE0NTMyZCcKICBwYXBlci1jb2xvcjogJyNmMGZkZjQnCiAgZ3JpZC1jb2xvcjogJyM4NmVmYWMnCiAgZ3JpZDogb24K">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIOiJsuOBruS4iuabuOOBjQpwYXJ0czoKICBJTjogIHBvcnQgYTEKICBSMTogIHJlc2lzdG9yIGExIGEyIDEwawogIEMxOiAgY2FwYWNpdG9yIGEyIGIyIDEwMG4KICBPVVQ6IHBvcnQgYTMKICBHMTogIGdyb3VuZCBiMgp3aXJlczoKICAtIGEyIC0tIGEzCm5vdGVzOgogIC0gc291cmNlIGE0IGJsdWUKc3R5bGU6CiAgaW5rLWNvbG9yOiAnIzE0NTMyZCcKICBwYXBlci1jb2xvcjogJyNmMGZkZjQnCiAgZ3JpZC1jb2xvcjogJyM4NmVmYWMnCiAgZ3JpZDogb24K">図01 色の上書き</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

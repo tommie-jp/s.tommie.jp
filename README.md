@@ -95,6 +95,15 @@ GitHub Pages は `access-control-allow-origin: *` を返すので、別の出所
 **消すときは** `links.tsv` の行と、その道のディレクトリを手で消す
 （作り直しは足す側しか見ないので、消し忘れると転送ページだけ残る）。
 
+## 開かれた回数
+
+転送ページは、移る直前に `https://s-count.tommie.jp/c` へ 1 回知らせる（`navigator.sendBeacon`）。
+残すのは**日時・リンクの名前・来た元のサイト名だけ**で、IP アドレス・User-Agent・Cookie は残さない。
+
+- 返事は待たないので、受け口が止まっていてもリンクは動く
+- 数えないもの: JavaScript の止まっているブラウザ、検索などの機械、広告よけに止められた分
+- 結果は <https://stats.tommie.jp/s.html>（管理者だけ。毎時作り直す）
+
 ## 名前の付け方
 
 **プロジェクトごとにディレクトリを分ける。** ここは tommie-jp の

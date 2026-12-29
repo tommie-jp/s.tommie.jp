@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIOWQjeWJjeOBp-e1hOOCk-OBoOmdnuWPjei7ouOCouODs-ODlwpwb2ludHM6CiAgdmluOiBiMQogIGZiOiAgYzMKcGFydHM6CiAgSU46ICBwb3J0IHZpbgogIEMxOiAgY2FwYWNpdG9yIHZpbiBiMiAxdQogIFJiOiAgcmVzaXN0b3IgYjIgZDIgMTAwawogIEcxOiAgZ3JvdW5kIGQyCiAgVTE6ICBvcGFtcCBiNCArdXAKICBSMjogIHJlc2lzdG9yIGZiIGQzIDFrCiAgRzI6ICBncm91bmQgZDMKICBSMzogIHJlc2lzdG9yIGZiIGM1IDEwawogIE9VVDogcG9ydCBiNgp3aXJlczoKICAtIGIyIC18IFUxLisKICAtIGZiIHwtIFUxLi0KICAtIFUxLm91dCAtLSBiNSAtLSBiNgogIC0gYzUgLS0gYjUKbm90ZXM6CiAgLSBzb3VyY2UgYTcgYmx1ZQpzdHlsZToKICBncmlkOiBvbgo">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIOWQjeWJjeOBp-e1hOOCk-OBoOmdnuWPjei7ouOCouODs-ODlwpwb2ludHM6CiAgdmluOiBiMQogIGZiOiAgYzMKcGFydHM6CiAgSU46ICBwb3J0IHZpbgogIEMxOiAgY2FwYWNpdG9yIHZpbiBiMiAxdQogIFJiOiAgcmVzaXN0b3IgYjIgZDIgMTAwawogIEcxOiAgZ3JvdW5kIGQyCiAgVTE6ICBvcGFtcCBiNCArdXAKICBSMjogIHJlc2lzdG9yIGZiIGQzIDFrCiAgRzI6ICBncm91bmQgZDMKICBSMzogIHJlc2lzdG9yIGZiIGM1IDEwawogIE9VVDogcG9ydCBiNgp3aXJlczoKICAtIGIyIC18IFUxLisKICAtIGZiIHwtIFUxLi0KICAtIFUxLm91dCAtLSBiNSAtLSBiNgogIC0gYzUgLS0gYjUKbm90ZXM6CiAgLSBzb3VyY2UgYTcgYmx1ZQpzdHlsZToKICBncmlkOiBvbgo">図01 名前で組んだ非反転アンプ</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

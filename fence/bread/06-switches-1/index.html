@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAxIOOCv-OCr-ODiOOCueOCpOODg-ODgeOBpyBMRUQg44KS54K544GR44KLCmJvYXJkOiBoYWxmCnBhcnRzOgogIFNXMTogYnV0dG9uIEAgZTUKICBSMTogcmVzaXN0b3IgajUgajEwIDMzMAogIEQxOiBsZWQgaTEyKEEpIGkxNChLKSByZWQKd2lyZXM6CiAgLSArdDUgLS0gYTUgcmVkCiAgLSBqMTAgLS0gaTEyIG9yYW5nZQogIC0gaTE0IC0tIC1iMTQgYmxhY2sKbm90ZXM6CiAgLSBzb3VyY2UgYmx1ZQo">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAxIOOCv-OCr-ODiOOCueOCpOODg-ODgeOBpyBMRUQg44KS54K544GR44KLCmJvYXJkOiBoYWxmCnBhcnRzOgogIFNXMTogYnV0dG9uIEAgZTUKICBSMTogcmVzaXN0b3IgajUgajEwIDMzMAogIEQxOiBsZWQgaTEyKEEpIGkxNChLKSByZWQKd2lyZXM6CiAgLSArdDUgLS0gYTUgcmVkCiAgLSBqMTAgLS0gaTEyIG9yYW5nZQogIC0gaTE0IC0tIC1iMTQgYmxhY2sKbm90ZXM6CiAgLSBzb3VyY2UgYmx1ZQo">図01 タクトスイッチで LED を点ける</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

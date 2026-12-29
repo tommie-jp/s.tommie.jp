@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6CiAgc2l6ZTogMTZ4OAogIHNsb3RzOiBvbgpzdHlsZToKICBiYWNrOiBvbgp0aXRsZTog5ZuzMDUgU01BIOOCkuadv-OBrue4geOBq-i8ieOBm-OCiyAoMTAgZEIg44Ki44OD44OG44ON44O844K_KQpwb2ludHM6CiAgR05EOiBoMgpwYXJ0czoKICBKMTogc21hL2ZlbWFsZS1lZGdlIGUxIGQwIGYwCiAgSjI6IHNtYS9mZW1hbGUtZWRnZSBlMTYgZjE3CiAgUjE6IHJlc2lzdG9yIGUzIGU2IDI3CiAgUjI6IHJlc2lzdG9yIGUxMSBlMTQgMjcKICBSMzogcmVzaXN0b3IgZTggaDggMzYKd2lyZXM6CiAgLSBlMSAtLSBlMwogIC0gZTYgLS0gZTgKICAtIGU4IC0tIGUxMQogIC0gZTE0IC0tIGUxNgogIC0gaDggLS0gaDIgYmxhY2sKICAtIGYwIC0tIGYyIGJsYWNrCiAgLSBmMiAtLSBoMiBibGFjawogIC0gZjE3IC0tIGYxNSBibGFjawogIC0gZjE1IC0tIGgxNSBibGFjawogIC0gaDE1IC0tIGg4IGJsYWNrCm5vdGVzOgogIC0gc291cmNlIGJsdWUK">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6CiAgc2l6ZTogMTZ4OAogIHNsb3RzOiBvbgpzdHlsZToKICBiYWNrOiBvbgp0aXRsZTog5ZuzMDUgU01BIOOCkuadv-OBrue4geOBq-i8ieOBm-OCiyAoMTAgZEIg44Ki44OD44OG44ON44O844K_KQpwb2ludHM6CiAgR05EOiBoMgpwYXJ0czoKICBKMTogc21hL2ZlbWFsZS1lZGdlIGUxIGQwIGYwCiAgSjI6IHNtYS9mZW1hbGUtZWRnZSBlMTYgZjE3CiAgUjE6IHJlc2lzdG9yIGUzIGU2IDI3CiAgUjI6IHJlc2lzdG9yIGUxMSBlMTQgMjcKICBSMzogcmVzaXN0b3IgZTggaDggMzYKd2lyZXM6CiAgLSBlMSAtLSBlMwogIC0gZTYgLS0gZTgKICAtIGU4IC0tIGUxMQogIC0gZTE0IC0tIGUxNgogIC0gaDggLS0gaDIgYmxhY2sKICAtIGYwIC0tIGYyIGJsYWNrCiAgLSBmMiAtLSBoMiBibGFjawogIC0gZjE3IC0tIGYxNSBibGFjawogIC0gZjE1IC0tIGgxNSBibGFjawogIC0gaDE1IC0tIGg4IGJsYWNrCm5vdGVzOgogIC0gc291cmNlIGJsdWUK">図05 SMA を板の縁に載せる (10 dB アッテネータ)</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

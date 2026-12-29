@@ -27,6 +27,8 @@ self="$(basename "$0")"
 
 LEDGER=links.tsv
 SITE=https://s.tommie.jp
+# 開かれた回数の受け口 (52 の deploy/s-count)。**返事は待たない** — 止まっていてもリンクは動く。
+COUNT=https://s-count.tommie.jp/c
 
 # 道に使ってよい字。**ディレクトリを掘るので厳しく見る** — `..` や先頭の /、
 # 空白が混ざると、思っていない所にファイルを書くことになる。
@@ -86,7 +88,13 @@ write_page() {
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=${to_e}">
 <p><a href="${to_e}">${title_e}</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('${COUNT}?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?\$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>
 HTML
 }
 
@@ -109,6 +117,8 @@ write_index() {
 <p>短縮リンクの置き場。対応表は
   <a href="https://github.com/tommie-jp/s.tommie.jp">リポジトリ</a> の
   <code>links.tsv</code>。</p>
+<p>リンクが開かれた回数を数えています。残すのは日時・リンクの名前・来た元のサイト名だけで、
+  IP アドレスと Cookie は使いません。</p>
 <ul>
 HTML
     entries | while IFS=$'\t' read -r where to title; do

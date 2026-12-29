@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEyeDcKc3R5bGU6CiAgY2hlY2s6IG9mZgogIGxhYmVsczoKICAgIHJvdzogbnVtZXJpYwogICAgY29sOiBhbHBoYQogICAgY2FzZTogbG93ZXIKICAgIHNpZGVzOiBhbGwKdGl0bGU6IOWbszA0IOihjOOCkuaVsOWtl-ODu-WIl-OCkuiLseWtl-OBq-OBl-OBpuOAgeWbm-i-uuOBq-WHuuOBmQpwb2ludHM6CiAgSU46IGExCnBhcnRzOgogIFIxOiByZXNpc3RvciBjMyBjNyAxMGsKd2lyZXM6CiAgLSBJTiAtLSBhMwogIC0gYTMgLS0gYzMKbm90ZXM6CiAgLSBzb3VyY2UgYmx1ZQo">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEyeDcKc3R5bGU6CiAgY2hlY2s6IG9mZgogIGxhYmVsczoKICAgIHJvdzogbnVtZXJpYwogICAgY29sOiBhbHBoYQogICAgY2FzZTogbG93ZXIKICAgIHNpZGVzOiBhbGwKdGl0bGU6IOWbszA0IOihjOOCkuaVsOWtl-ODu-WIl-OCkuiLseWtl-OBq-OBl-OBpuOAgeWbm-i-uuOBq-WHuuOBmQpwb2ludHM6CiAgSU46IGExCnBhcnRzOgogIFIxOiByZXNpc3RvciBjMyBjNyAxMGsKd2lyZXM6CiAgLSBJTiAtLSBhMwogIC0gYTMgLS0gYzMKbm90ZXM6CiAgLSBzb3VyY2UgYmx1ZQo">図04 行を数字・列を英字にして、四辺に出す</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

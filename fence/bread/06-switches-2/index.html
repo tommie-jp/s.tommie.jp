@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAyIOWNiuWbuuWumuaKteaKl-OBqOOCueODqeOCpOODieOCueOCpOODg-ODgQpib2FyZDogaGFsZgpwYXJ0czoKICBTVzI6IHNsaWRlLXN3aXRjaCBlMygxKSBlNChDKSBlNSgyKQogIFZSMTogcG90ZW50aW9tZXRlciBlOCgxKSBlOShXKSBlMTAoMykgMTBrCiAgUjE6IHJlc2lzdG9yIGMxMyBjMTYgMzMwCiAgRDE6IGxlZCBjMjAoQSkgYzIyKEspIGdyZWVuCndpcmVzOgogIC0gK3QzIC0tIGEzIHJlZAogIC0gYjQgLS0gYjggb3JhbmdlCiAgLSBiOSAtLSBiMTMgeWVsbG93CiAgLSBiMTYgLS0gYjIwIGdyZWVuCiAgLSBiMjIgLS0gLXQyMiBibGFjawpub3RlczoKICAtIHNvdXJjZSBibHVlCg">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAyIOWNiuWbuuWumuaKteaKl-OBqOOCueODqeOCpOODieOCueOCpOODg-ODgQpib2FyZDogaGFsZgpwYXJ0czoKICBTVzI6IHNsaWRlLXN3aXRjaCBlMygxKSBlNChDKSBlNSgyKQogIFZSMTogcG90ZW50aW9tZXRlciBlOCgxKSBlOShXKSBlMTAoMykgMTBrCiAgUjE6IHJlc2lzdG9yIGMxMyBjMTYgMzMwCiAgRDE6IGxlZCBjMjAoQSkgYzIyKEspIGdyZWVuCndpcmVzOgogIC0gK3QzIC0tIGEzIHJlZAogIC0gYjQgLS0gYjggb3JhbmdlCiAgLSBiOSAtLSBiMTMgeWVsbG93CiAgLSBiMTYgLS0gYjIwIGdyZWVuCiAgLSBiMjIgLS0gLXQyMiBibGFjawpub3RlczoKICAtIHNvdXJjZSBibHVlCg">図02 半固定抵抗とスライドスイッチ</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEyeDEwCnN0eWxlOgogIGJhY2s6IG9uCnRpdGxlOiDlm7MwMiDlj6_lpInmirXmipfjgajjg4jjg6njg7Pjgrjjgrnjgr8gKOOCqOODn-ODg-OCv-ODleOCqeODreODrykKcG9pbnRzOgogIFZDQzogYTEKICBHTkQ6IGoxCiAgT1VUOiBhMTIKcGFydHM6CiAgVlIxOiBwb3RlbnRpb21ldGVyIGMzIGQ0IGM1IDEwawogIFExOiB0cmFuc2lzdG9yIGY4IGY5IGYxMCAyU0MxODE1CiAgUjE6IHJlc2lzdG9yIGc4IGo4IDFrCndpcmVzOgogIC0gVkNDIC0tIGEzIHJlZAogIC0gYTMgLS0gYTkgcmVkCiAgLSBHTkQgLS0gajYgYmxhY2sKICAtIGo2IC0tIGo4IGJsYWNrCiAgLSBjMyAtLSBhMyByZWQKICAtIGM1IC0tIGM2IGJsYWNrCiAgLSBjNiAtLSBqNiBibGFjawogIC0gZDQgLS0gZTQgeWVsbG93CiAgLSBlNCAtLSBlMTAgeWVsbG93CiAgLSBlMTAgLS0gZjEwIHllbGxvdwogIC0gZjkgLS0gYTkgcmVkCiAgLSBmOCAtLSBnOCB3aGl0ZQogIC0gZzggLS0gZzEyIHdoaXRlCiAgLSBnMTIgLS0gT1VUIHdoaXRlCm5vdGVzOgogIC0gc291cmNlIGJsdWUK">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEyeDEwCnN0eWxlOgogIGJhY2s6IG9uCnRpdGxlOiDlm7MwMiDlj6_lpInmirXmipfjgajjg4jjg6njg7Pjgrjjgrnjgr8gKOOCqOODn-ODg-OCv-ODleOCqeODreODrykKcG9pbnRzOgogIFZDQzogYTEKICBHTkQ6IGoxCiAgT1VUOiBhMTIKcGFydHM6CiAgVlIxOiBwb3RlbnRpb21ldGVyIGMzIGQ0IGM1IDEwawogIFExOiB0cmFuc2lzdG9yIGY4IGY5IGYxMCAyU0MxODE1CiAgUjE6IHJlc2lzdG9yIGc4IGo4IDFrCndpcmVzOgogIC0gVkNDIC0tIGEzIHJlZAogIC0gYTMgLS0gYTkgcmVkCiAgLSBHTkQgLS0gajYgYmxhY2sKICAtIGo2IC0tIGo4IGJsYWNrCiAgLSBjMyAtLSBhMyByZWQKICAtIGM1IC0tIGM2IGJsYWNrCiAgLSBjNiAtLSBqNiBibGFjawogIC0gZDQgLS0gZTQgeWVsbG93CiAgLSBlNCAtLSBlMTAgeWVsbG93CiAgLSBlMTAgLS0gZjEwIHllbGxvdwogIC0gZjkgLS0gYTkgcmVkCiAgLSBmOCAtLSBnOCB3aGl0ZQogIC0gZzggLS0gZzEyIHdoaXRlCiAgLSBnMTIgLS0gT1VUIHdoaXRlCm5vdGVzOgogIC0gc291cmNlIGJsdWUK">図02 可変抵抗とトランジスタ (エミッタフォロワ)</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

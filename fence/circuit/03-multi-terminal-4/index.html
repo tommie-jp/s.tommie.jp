@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszA0IDIg56uv5a2Q44Gn44KC6Laz44KS5oyB44Gk44KC44GuCnBhcnRzOgogIFAxOiBwb3RlbnRpb21ldGVyIGIxIGIzIDEwawogIFQxOiB0aHlyaXN0b3IgZTEgZTMKICBUMjogdHJpYWMgaDEgaDMKd2lyZXM6CiAgLSBQMS53IC0tIGEyCiAgLSBUMS5nIHwtIGQyCiAgLSBUMi5nIHwtIGcyCm5vdGVzOgogIC0gdGV4dCBjMSBibHVlOiAiUDE6IHBvdGVudGlvbWV0ZXIgYjEgYjMgMTBrIgogIC0gdGV4dCBmMSBibHVlOiAiVDE6IHRoeXJpc3RvciBlMSBlMyIKICAtIHRleHQgaTEgYmx1ZTogIlQyOiB0cmlhYyBoMSBoMyIKc3R5bGU6CiAgZ3JpZDogb24K">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszA0IDIg56uv5a2Q44Gn44KC6Laz44KS5oyB44Gk44KC44GuCnBhcnRzOgogIFAxOiBwb3RlbnRpb21ldGVyIGIxIGIzIDEwawogIFQxOiB0aHlyaXN0b3IgZTEgZTMKICBUMjogdHJpYWMgaDEgaDMKd2lyZXM6CiAgLSBQMS53IC0tIGEyCiAgLSBUMS5nIHwtIGQyCiAgLSBUMi5nIHwtIGcyCm5vdGVzOgogIC0gdGV4dCBjMSBibHVlOiAiUDE6IHBvdGVudGlvbWV0ZXIgYjEgYjMgMTBrIgogIC0gdGV4dCBmMSBibHVlOiAiVDE6IHRoeXJpc3RvciBlMSBlMyIKICAtIHRleHQgaTEgYmx1ZTogIlQyOiB0cmlhYyBoMSBoMyIKc3R5bGU6CiAgZ3JpZDogb24K">図04 2 端子でも足を持つもの</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

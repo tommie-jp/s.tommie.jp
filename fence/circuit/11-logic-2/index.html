@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAyIERJUCDjga4gSUMKcGFydHM6CiAgVTE6IGRpcDggYzIgTkU1NTUKd2lyZXM6CiAgLSBhMSB8LSBVMS4xCiAgLSBlMSB8LSBVMS40CiAgLSBVMS41IC18IGU0CiAgLSBVMS44IC18IGE0Cm5vdGVzOgogIC0gdGV4dCBmMSBibHVlOiAiVTE6IGRpcDggYzIgTkU1NTUiCiAgLSBzb3VyY2UgYTYgYmx1ZQpzdHlsZToKICBncmlkOiBvbgogIHBpdGNoOiAxCg">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAyIERJUCDjga4gSUMKcGFydHM6CiAgVTE6IGRpcDggYzIgTkU1NTUKd2lyZXM6CiAgLSBhMSB8LSBVMS4xCiAgLSBlMSB8LSBVMS40CiAgLSBVMS41IC18IGU0CiAgLSBVMS44IC18IGE0Cm5vdGVzOgogIC0gdGV4dCBmMSBibHVlOiAiVTE6IGRpcDggYzIgTkU1NTUiCiAgLSBzb3VyY2UgYTYgYmx1ZQpzdHlsZToKICBncmlkOiBvbgogIHBpdGNoOiAxCg">図02 DIP の IC</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

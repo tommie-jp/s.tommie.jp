@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDE0eDgKc3R5bGU6CiAgYmFjazogb24KICBsYWJlbHM6CiAgICBzaWRlczogYWxsCnRpdGxlOiDlm7MwNCBTTUEg44Kz44ON44Kv44K_ICjjgqrjgrnjgajjg6HjgrkpCnBvaW50czoKICBHTkQ6IGgxCnBhcnRzOgogIEoxOiBzbWEvZmVtYWxlIGMzIGM1CiAgSjI6IHNtYS9tYWxlIGMxMSBjMTMKICBSMTogcmVzaXN0b3IgZTMgZTYgMjcKICBSMjogcmVzaXN0b3IgZTggZTExIDI3CiAgUjM6IHJlc2lzdG9yIGU3IGg3IDM2CndpcmVzOgogIC0gYzMgLS0gZTMKICAtIGU2IC0tIGU3CiAgLSBlNyAtLSBlOAogIC0gZTExIC0tIGMxMQogIC0gYzUgLS0gYzEgYmxhY2sKICAtIGMxIC0tIEdORCBibGFjawogIC0gaDcgLS0gaDEgYmxhY2sKICAtIGMxMyAtLSBjMTQgYmxhY2sKICAtIGMxNCAtLSBoMTQgYmxhY2sKICAtIGgxNCAtLSBoNyBibGFjawpub3RlczoKICAtIHNvdXJjZQo">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDE0eDgKc3R5bGU6CiAgYmFjazogb24KICBsYWJlbHM6CiAgICBzaWRlczogYWxsCnRpdGxlOiDlm7MwNCBTTUEg44Kz44ON44Kv44K_ICjjgqrjgrnjgajjg6HjgrkpCnBvaW50czoKICBHTkQ6IGgxCnBhcnRzOgogIEoxOiBzbWEvZmVtYWxlIGMzIGM1CiAgSjI6IHNtYS9tYWxlIGMxMSBjMTMKICBSMTogcmVzaXN0b3IgZTMgZTYgMjcKICBSMjogcmVzaXN0b3IgZTggZTExIDI3CiAgUjM6IHJlc2lzdG9yIGU3IGg3IDM2CndpcmVzOgogIC0gYzMgLS0gZTMKICAtIGU2IC0tIGU3CiAgLSBlNyAtLSBlOAogIC0gZTExIC0tIGMxMQogIC0gYzUgLS0gYzEgYmxhY2sKICAtIGMxIC0tIEdORCBibGFjawogIC0gaDcgLS0gaDEgYmxhY2sKICAtIGMxMyAtLSBjMTQgYmxhY2sKICAtIGMxNCAtLSBoMTQgYmxhY2sKICAtIGgxNCAtLSBoNyBibGFjawpub3RlczoKICAtIHNvdXJjZQo">図04 SMA コネクタ (オスとメス)</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

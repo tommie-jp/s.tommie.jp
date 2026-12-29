@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEyeDcKdGl0bGU6IOWbszAxIOmFjee3mgpwb2ludHM6CiAgVkNDOiBhMQogIEdORDogZzEKcGFydHM6CiAgUjE6IHJlc2lzdG9yIGIzIGI2IDFrCiAgRDE6IGxlZCBiOSBiMTEgcmVkCndpcmVzOgogIC0gVkNDIC0tIGEzIHJlZAogIC0gYTMgLS0gYjMgcmVkCiAgLSBiNiAtLSBiOSBvcmFuZ2UKICAtIGIxMSAtLSBiMSBibGFjawogIC0gYjEgLS0gR05EIGJsYWNrCm5vdGVzOgogIC0gc291cmNlIGJsdWUK">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEyeDcKdGl0bGU6IOWbszAxIOmFjee3mgpwb2ludHM6CiAgVkNDOiBhMQogIEdORDogZzEKcGFydHM6CiAgUjE6IHJlc2lzdG9yIGIzIGI2IDFrCiAgRDE6IGxlZCBiOSBiMTEgcmVkCndpcmVzOgogIC0gVkNDIC0tIGEzIHJlZAogIC0gYTMgLS0gYjMgcmVkCiAgLSBiNiAtLSBiOSBvcmFuZ2UKICAtIGIxMSAtLSBiMSBibGFjawogIC0gYjEgLS0gR05EIGJsYWNrCm5vdGVzOgogIC0gc291cmNlIGJsdWUK">図01 配線</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

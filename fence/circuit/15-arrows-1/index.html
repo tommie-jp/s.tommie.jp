@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIOmbu-a1geOBruefouOBqOmbu-Wcp-OBruespuWPtwpwYXJ0czoKICBFOiBiYXR0ZXJ5IGIxIGQxCiAgUzogc3dpdGNoIGIxIGIyCiAgUjogcmVzaXN0b3IgYjIgYjMgaT1pCiAgQzogY2FwYWNpdG9yIGIzIGQzIHY9dkMKd2lyZXM6CiAgLSBkMSAtLSBkMwpub3RlczoKICAtIHNvdXJjZSBhNSBibHVlCnN0eWxlOgogIGdyaWQ6IG9uCg">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAxIOmbu-a1geOBruefouOBqOmbu-Wcp-OBruespuWPtwpwYXJ0czoKICBFOiBiYXR0ZXJ5IGIxIGQxCiAgUzogc3dpdGNoIGIxIGIyCiAgUjogcmVzaXN0b3IgYjIgYjMgaT1pCiAgQzogY2FwYWNpdG9yIGIzIGQzIHY9dkMKd2lyZXM6CiAgLSBkMSAtLSBkMwpub3RlczoKICAtIHNvdXJjZSBhNSBibHVlCnN0eWxlOgogIGdyaWQ6IG9uCg">図01 電流の矢と電圧の符号</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

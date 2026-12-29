@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDE0eDgKc3R5bGU6IGRhcmsKdGl0bGU6IOWbszAyIOaal-OBhOODhuODvOODngpwb2ludHM6CiAgSU46IGExCiAgR05EOiBoMQpwYXJ0czoKICBSMTogcmVzaXN0b3IgYzMgYzcgMTBrCiAgRDE6IGxlZCBjOSBjMTEgZ3JlZW4Kd2lyZXM6CiAgLSBJTiAtLSBhMwogIC0gYTMgLS0gYzMKICAtIGM3IC0tIGM5CiAgLSBjMTEgLS0gYzEgYmxhY2sKICAtIGMxIC0tIEdORCBibGFjawpub3RlczoKICAtIHNvdXJjZSBibHVlCg">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDE0eDgKc3R5bGU6IGRhcmsKdGl0bGU6IOWbszAyIOaal-OBhOODhuODvOODngpwb2ludHM6CiAgSU46IGExCiAgR05EOiBoMQpwYXJ0czoKICBSMTogcmVzaXN0b3IgYzMgYzcgMTBrCiAgRDE6IGxlZCBjOSBjMTEgZ3JlZW4Kd2lyZXM6CiAgLSBJTiAtLSBhMwogIC0gYTMgLS0gYzMKICAtIGM3IC0tIGM5CiAgLSBjMTEgLS0gYzEgYmxhY2sKICAtIGMxIC0tIEdORCBibGFjawpub3RlczoKICAtIHNvdXJjZSBibHVlCg">図02 暗いテーマ</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

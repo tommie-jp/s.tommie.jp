@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAyIHBpdGNoIOOBqCB3aXJlLXdpZHRoCnBhcnRzOgogIElOOiAgcG9ydCBhMQogIFIxOiAgcmVzaXN0b3IgYTEgYTMgMTBrCiAgQzE6ICBjYXBhY2l0b3IgYTMgYzMgMTAwbgogIE9VVDogcG9ydCBhNAogIEcxOiAgZ3JvdW5kIGMzCndpcmVzOgogIC0gYTMgLS0gYTQKbm90ZXM6CiAgLSBzb3VyY2UgYTUgYmx1ZQpzdHlsZToKICBncmlkOiBvbgogIHBpdGNoOiAxLjIKICB3aXJlLXdpZHRoOiAxLjYK">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAyIHBpdGNoIOOBqCB3aXJlLXdpZHRoCnBhcnRzOgogIElOOiAgcG9ydCBhMQogIFIxOiAgcmVzaXN0b3IgYTEgYTMgMTBrCiAgQzE6ICBjYXBhY2l0b3IgYTMgYzMgMTAwbgogIE9VVDogcG9ydCBhNAogIEcxOiAgZ3JvdW5kIGMzCndpcmVzOgogIC0gYTMgLS0gYTQKbm90ZXM6CiAgLSBzb3VyY2UgYTUgYmx1ZQpzdHlsZToKICBncmlkOiBvbgogIHBpdGNoOiAxLjIKICB3aXJlLXdpZHRoOiAxLjYK">図02 pitch と wire-width</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

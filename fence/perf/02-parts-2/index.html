@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDE0eDYKdGl0bGU6IOWbszAyIOaKteaKl-OBruWApCAoMTAgZEIg44Ki44OD44OG44ON44O844K_KQpwb2ludHM6CiAgSU46IGExCiAgT1VUOiBhMTQKICBHTkQ6IGYxCnBhcnRzOgogIFIxOiByZXNpc3RvciBjMyBjNiAyNwogIFIyOiByZXNpc3RvciBjOSBjMTIgMjcKICBSMzogcmVzaXN0b3IgYzcgZjcgMzYKd2lyZXM6CiAgLSBJTiAtLSBhMwogIC0gYTMgLS0gYzMKICAtIGM2IC0tIGM3CiAgLSBjNyAtLSBjOQogIC0gYzEyIC0tIGMxNAogIC0gYzE0IC0tIE9VVAogIC0gZjcgLS0gZjEgYmxhY2sKbm90ZXM6CiAgLSBzb3VyY2UgYmx1ZQo">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDE0eDYKdGl0bGU6IOWbszAyIOaKteaKl-OBruWApCAoMTAgZEIg44Ki44OD44OG44ON44O844K_KQpwb2ludHM6CiAgSU46IGExCiAgT1VUOiBhMTQKICBHTkQ6IGYxCnBhcnRzOgogIFIxOiByZXNpc3RvciBjMyBjNiAyNwogIFIyOiByZXNpc3RvciBjOSBjMTIgMjcKICBSMzogcmVzaXN0b3IgYzcgZjcgMzYKd2lyZXM6CiAgLSBJTiAtLSBhMwogIC0gYTMgLS0gYzMKICAtIGM2IC0tIGM3CiAgLSBjNyAtLSBjOQogIC0gYzEyIC0tIGMxNAogIC0gYzE0IC0tIE9VVAogIC0gZjcgLS0gZjEgYmxhY2sKbm90ZXM6CiAgLSBzb3VyY2UgYmx1ZQo">図02 抵抗の値 (10 dB アッテネータ)</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

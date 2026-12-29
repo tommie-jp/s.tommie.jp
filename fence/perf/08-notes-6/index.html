@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEyeDcKdGl0bGU6IOWbszA2IOmDqOWTgeihqOOCkuWHuuOBmQpwYXJ0czoKICBSMTogcmVzaXN0b3IgYzMgYzYgNDcwCiAgQzE6IGNhcGFjaXRvci9lbGVjdHJvbHl0aWMgZTMgZTQgMTAwdQogIEQxOiBsZWQgYzggYzEwIHJlZAogIEJBVDoKICAgIHR5cGU6IGRldmljZQogICAgYXQ6IC1iMgogICAgbGFiZWw6IOmbu-axoCAzVgogICAgcGluczogKyAtCndpcmVzOgogIC0gQkFULisgLS0gYTIgcmVkCiAgLSBhMiAtLSBjMiByZWQKICAtIGMyIC0tIGMzIHJlZAogIC0gYzMgLS0gZTMgcmVkCiAgLSBjNiAtLSBjOAogIC0gYzEwIC0tIGUxMAogIC0gQkFULi0gLS0gYTMgYmxhY2sKICAtIGEzIC0tIGExMiBibGFjawogIC0gYTEyIC0tIGcxMiBibGFjawogIC0gZzEyIC0tIGcxMCBibGFjawogIC0gZzEwIC0tIGUxMCBibGFjawogIC0gZzEwIC0tIGc0IGJsYWNrCiAgLSBnNCAtLSBlNCBibGFjawpub3RlczoKICAtIHBhcnRzCiAgLSBzb3VyY2UgYmx1ZQo">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#perfboard/Ym9hcmQ6IDEyeDcKdGl0bGU6IOWbszA2IOmDqOWTgeihqOOCkuWHuuOBmQpwYXJ0czoKICBSMTogcmVzaXN0b3IgYzMgYzYgNDcwCiAgQzE6IGNhcGFjaXRvci9lbGVjdHJvbHl0aWMgZTMgZTQgMTAwdQogIEQxOiBsZWQgYzggYzEwIHJlZAogIEJBVDoKICAgIHR5cGU6IGRldmljZQogICAgYXQ6IC1iMgogICAgbGFiZWw6IOmbu-axoCAzVgogICAgcGluczogKyAtCndpcmVzOgogIC0gQkFULisgLS0gYTIgcmVkCiAgLSBhMiAtLSBjMiByZWQKICAtIGMyIC0tIGMzIHJlZAogIC0gYzMgLS0gZTMgcmVkCiAgLSBjNiAtLSBjOAogIC0gYzEwIC0tIGUxMAogIC0gQkFULi0gLS0gYTMgYmxhY2sKICAtIGEzIC0tIGExMiBibGFjawogIC0gYTEyIC0tIGcxMiBibGFjawogIC0gZzEyIC0tIGcxMCBibGFjawogIC0gZzEwIC0tIGUxMCBibGFjawogIC0gZzEwIC0tIGc0IGJsYWNrCiAgLSBnNCAtLSBlNCBibGFjawpub3RlczoKICAtIHBhcnRzCiAgLSBzb3VyY2UgYmx1ZQo">図06 部品表を出す</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

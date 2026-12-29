@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAxIOOCs-ODs-ODh-ODs-OCteOBriA0IOOBpOOBruWnvwpib2FyZDogaGFsZgpwYXJ0czoKICBDMTogY2FwYWNpdG9yL2NlcmFtaWMgYTUgYTggMC4xdQogIEMyOiBjYXBhY2l0b3IvZmlsbSBhMTIgYTE1IDAuNDd1CiAgQzM6IGNhcGFjaXRvci9lbGVjdHJvbHl0aWMgYTE5KCspIGEyMigtKSAxMDB1CiAgQzQ6IGNhcGFjaXRvci90YW50YWx1bSBhMjYoKykgYTI5KC0pIDEwdQpub3RlczoKICAtIHNvdXJjZSBibHVlCg">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#breadboard/dGl0bGU6IOWbszAxIOOCs-ODs-ODh-ODs-OCteOBriA0IOOBpOOBruWnvwpib2FyZDogaGFsZgpwYXJ0czoKICBDMTogY2FwYWNpdG9yL2NlcmFtaWMgYTUgYTggMC4xdQogIEMyOiBjYXBhY2l0b3IvZmlsbSBhMTIgYTE1IDAuNDd1CiAgQzM6IGNhcGFjaXRvci9lbGVjdHJvbHl0aWMgYTE5KCspIGEyMigtKSAxMDB1CiAgQzQ6IGNhcGFjaXRvci90YW50YWx1bSBhMjYoKykgYTI5KC0pIDEwdQpub3RlczoKICAtIHNvdXJjZSBibHVlCg">図01 コンデンサの 4 つの姿</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>

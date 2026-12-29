@@ -8,4 +8,10 @@
 <!-- doShort.sh が links.tsv から作った転送ページ。手で直さない。 -->
 <meta http-equiv="refresh" content="0; url=https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAyIOODqeODmeODq-OCkiBJRCDjgajliKXjgavmm7jjgY8KcGFydHM6CiAgRTogICBzaW5lIGExIGEyCiAgU1c6ICBzd2l0Y2ggYTQgYTUKICBaOiAgIHJlc2lzdG9yIGE3IGE4CiAgUjogICByZXNpc3RvciBhMTAgYTExCiAgRTE6ICBzaW5lIGMxIGMyIGw9JFxkb3R7RX0kCiAgU1cxOiBzd2l0Y2ggYzQgYzUgbD0kXG1hdGhybXtTV30kCiAgWjE6ICByZXNpc3RvciBjNyBjOCBsPSRcZG90e1p9X0wkCiAgUjE6ICByZXNpc3RvciBjMTAgYzExIGw9UkwKbm90ZXM6CiAgLSB0ZXh0IGExaDAgYmx1ZSBsZWZ0OiDjg6njg5njg6vnhKHjgZcgKElEIOOBjOOBneOBruOBvuOBvuWHuuOCiykKICAtIHRleHQgYzFoMCBibHVlIGxlZnQ6IOODqeODmeODq-acieOCiiAo5Zuz44Gr5Ye644KL5a2X44Gg44GR44GM5aSJ44KP44KLKQogIC0gc291cmNlIGExMyBibHVlCnN0eWxlOgogIGdyaWQ6IG9uCg">
 <p><a href="https://tommie-jp.github.io/tommie-fence/#circuit/dGl0bGU6IOWbszAyIOODqeODmeODq-OCkiBJRCDjgajliKXjgavmm7jjgY8KcGFydHM6CiAgRTogICBzaW5lIGExIGEyCiAgU1c6ICBzd2l0Y2ggYTQgYTUKICBaOiAgIHJlc2lzdG9yIGE3IGE4CiAgUjogICByZXNpc3RvciBhMTAgYTExCiAgRTE6ICBzaW5lIGMxIGMyIGw9JFxkb3R7RX0kCiAgU1cxOiBzd2l0Y2ggYzQgYzUgbD0kXG1hdGhybXtTV30kCiAgWjE6ICByZXNpc3RvciBjNyBjOCBsPSRcZG90e1p9X0wkCiAgUjE6ICByZXNpc3RvciBjMTAgYzExIGw9UkwKbm90ZXM6CiAgLSB0ZXh0IGExaDAgYmx1ZSBsZWZ0OiDjg6njg5njg6vnhKHjgZcgKElEIOOBjOOBneOBruOBvuOBvuWHuuOCiykKICAtIHRleHQgYzFoMCBibHVlIGxlZnQ6IOODqeODmeODq-acieOCiiAo5Zuz44Gr5Ye644KL5a2X44Gg44GR44GM5aSJ44KP44KLKQogIC0gc291cmNlIGExMyBibHVlCnN0eWxlOgogIGdyaWQ6IG9uCg">図02 ラベルを ID と別に書く</a> へ移動します。</p>
-<script>location.replace(document.links[0].href)</script>
+<script>
+try {
+  navigator.sendBeacon('https://s-count.tommie.jp/c?p=' + location.pathname.replace(/^\/+|\/+(index\.html)?$/g, '')
+    + '&r=' + (document.referrer.split('/')[2] || '-'))
+} catch (e) { /* 数えられなくても、移るほうは続ける */ }
+location.replace(document.links[0].href)
+</script>
