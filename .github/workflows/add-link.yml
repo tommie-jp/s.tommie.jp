@@ -1,6 +1,8 @@
 # web の画面から短縮リンクを 1 本足す。中身は doShort.sh と同じ (52 の docs/39)。
 # 押せるのは、このリポジトリに書き込める人だけ。
 name: 短縮リンクを足す
+# 実行の一覧とスマホの画面でも、題名だけで短縮リンクが分かるようにする (まとめの欄はスマホで見つけにくい)。
+run-name: https://s.tommie.jp/${{ inputs.name }}
 
 on:
   workflow_dispatch:
@@ -83,7 +85,8 @@ jobs:
           link="https://s.tommie.jp/$NAME"
           for _ in $(seq 30); do
             if curl -fsSL "$link/?t=$(date +%s)" 2>/dev/null | cmp -s - "$NAME/index.html"; then
-              echo "使えます: $link" | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "使えます: $link" >> "$GITHUB_STEP_SUMMARY"
+              echo "::notice title=使えます::$link"
               exit 0
             fi
             sleep 10
