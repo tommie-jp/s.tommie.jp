@@ -11,6 +11,11 @@
   #link { display: block; font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere; }
   button { font: inherit; font-size: 1.1rem; width: 100%; padding: .8rem; margin: 1rem 0 .5rem; border: 0; border-radius: .6rem; background: #0a66d0; color: #fff; }
   button:disabled { opacity: .5; }
+  h2 { font-size: 1rem; margin-top: 2rem; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; gap: .8rem; align-items: center; padding: .6rem 0; border-top: 1px solid #8884; }
+  li div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  li button { width: auto; flex: none; font-size: .95rem; padding: .5rem .8rem; margin: 0; }
   .sub { color: #777; font-size: .9rem; }
 </style>
 <h1>最後に足した短縮リンク</h1>
@@ -19,7 +24,9 @@
 <div id="at" class="sub" role="status">読んでいます…</div>
 <button id="copy" type="button" disabled>コピー</button>
 <p class="sub">足した直後は、1〜2 分で新しいリンクに入れ替わります (開いたままで待てます)。</p>
-<p><a href="https://github.com/tommie-jp/s.tommie.jp/actions/workflows/add-link.yml">リンクを足す</a> ・ <a href="/">一覧</a></p>
+<p><a href="https://github.com/tommie-jp/s.tommie.jp/actions/workflows/add-link.yml">リンクを足す</a> ・ <a href="/">全部の一覧</a></p>
+<h2>最近のリンク (新しい順)</h2>
+<ul id="recent"></ul>
 <script>
 const $ = (id) => document.getElementById(id);
 const EVERY_MS = 5000;
@@ -30,7 +37,7 @@ async function load() {
     // 問い合わせを毎回変えて、配信側に残った古い写しを読まない。
     const response = await fetch('/latest.json?t=' + Date.now(), { cache: 'no-store' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
-    const { link, title, at } = await response.json();
+    const { link, title, at, recent = [] } = await response.json();
     if (!link.startsWith('https://s.tommie.jp/')) throw new Error('形が違います');
     if (shown === link + at) return;
     shown = link + at;
@@ -40,21 +47,37 @@ async function load() {
     $('at').textContent = new Date(at).toLocaleString('ja-JP') + ' に登録';
     $('copy').textContent = 'コピー';
     $('copy').disabled = false;
+    $('recent').replaceChildren(...recent.filter((row) => row.link.startsWith('https://s.tommie.jp/')).map(rowOf));
   } catch (error) {
     if (shown === '') $('at').textContent = '読めませんでした (' + error.message + ')。5 秒ごとに読み直します';
   }
 }
 
-$('copy').addEventListener('click', async () => {
+/** 最近のリンクの 1 行。題は人が打つ字なので、HTML にせず字のまま入れる。 */
+function rowOf({ link, title }) {
+  const anchor = Object.assign(document.createElement('a'), { href: link, textContent: link });
+  const name = Object.assign(document.createElement('div'), { className: 'sub', textContent: title });
+  const text = document.createElement('div');
+  text.append(anchor, name);
+  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'コピー' });
+  button.addEventListener('click', () => copy(anchor, button));
+  const row = document.createElement('li');
+  row.append(text, button);
+  return row;
+}
+
+async function copy(anchor, button) {
   try {
-    await navigator.clipboard.writeText($('link').textContent);
-    $('copy').textContent = 'コピーしました';
+    await navigator.clipboard.writeText(anchor.textContent);
+    button.textContent = 'コピーしました';
   } catch {
     // 写せないブラウザでは、選んだ状態にして手で写してもらう。
-    getSelection().selectAllChildren($('link'));
-    $('copy').textContent = '選びました。長押しでコピーしてください';
+    getSelection().selectAllChildren(anchor);
+    button.textContent = '長押しでコピー';
   }
-});
+}
+
+$('copy').addEventListener('click', () => copy($('link'), $('copy')));
 
 load();
 setInterval(() => { if (!document.hidden) load(); }, EVERY_MS);

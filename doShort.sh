@@ -117,12 +117,13 @@ write_index() {
 <h1>s.tommie.jp</h1>
 <p>短縮リンクの置き場。対応表は
   <a href="https://github.com/tommie-jp/s.tommie.jp">リポジトリ</a> の
-  <code>links.tsv</code>。</p>
+  <code>links.tsv</code>。新しいものから並べています。</p>
 <p>リンクが開かれた回数を数えています。残すのは日時・リンクの名前・来た元のサイト名だけで、
   IP アドレスと Cookie は使いません。</p>
 <ul>
 HTML
-    entries | while IFS=$'\t' read -r where to title; do
+    # 新しいものから。対応表は、足した (書き換えた) 物ほど後ろにある。
+    entries | tac | while IFS=$'\t' read -r where to title; do
       printf '  <li><a href="/%s">%s</a> — %s</li>\n' \
         "$(escape "$where")" "$(escape "$where")" "$(escape "${title:-$to}")"
     done
@@ -219,13 +220,26 @@ esac
 
 [ "$#" -ge 2 ] || die "使い方: ./doShort.sh <道> <行き先> [題]  (説明は -h)"
 
-# 最後に足した 1 本。new/index.html が読んで、コピーの釦と一緒に出す (スマホ用)。
+# 1 本だけ足した (書き換えた) ときは、対応表の最後へ移す。**並びの後ろほど新しい**
+# (まとめて流し込む --merge では動かさない。手で足した物が例の下に埋もれる)。
+move_last() {
+  local tmp
+  tmp="$(mktemp)"
+  awk -F'\t' -v w="$1" '$1==w { kept=$0; next } { print } END { print kept }' "$LEDGER" > "$tmp"
+  mv "$tmp" "$LEDGER"
+}
+
+# 最後に足した 1 本と、最近の 20 本。new/index.html が読んで、コピーの釦と一緒に出す (スマホ用)。
 write_latest() {
   jq -n --arg link "$SITE/$1" --arg title "$2" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-    '{link: $link, title: $title, at: $at}' > latest.json
+    --arg site "$SITE" --rawfile rows <(entries | tac | sed -n '1,20p') \
+    '{link: $link, title: $title, at: $at,
+      recent: [$rows | split("\n")[] | select(. != "") | split("\t") | {link: ($site + "/" + .[0]), title: (.[2] // .[0])}]}' \
+    > latest.json
 }
 
 upsert "$1" "$2" "${3-$1}"
+move_last "$1"
 build
 write_latest "$1" "${3-$1}"
 echo "$SITE/$1"

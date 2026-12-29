@@ -51,7 +51,7 @@ PC が手元に無いときは、GitHub の画面から足せる（スマホの�
 1. [Actions の「短縮リンクを足す」](https://github.com/tommie-jp/s.tommie.jp/actions/workflows/add-link.yml)を開き、
    「Run workflow」を押す
 2. 名前（`fence/circuit/led`）・長い URL・題を入れて、緑の「Run workflow」を押す
-3. 1〜2 分待って <https://s.tommie.jp/new> を開く。**最後に足した短縮リンクが出て、「コピー」で写せる**
+3. 1〜2 分待って <https://s.tommie.jp/new> を開く。**最後に足した短縮リンクが出て、「コピー」で写せる**。下に最近の 20 本が新しい順に並ぶ
    （新しい物が届くと、開いたままでも入れ替わる。スマホではこのページをホーム画面に置くと早い）
 
 中で動くのは同じ `doShort.sh`。**登録済みの名前は、「書き換える」に印を付けないと断る**
